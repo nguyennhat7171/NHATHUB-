@@ -1,0 +1,133 @@
+--[[
+    ███╗   ██╗██╗  ██╗ █████╗ ████████╗    ██╗  ██╗██╗   ██╗██████╗ 
+    ████╗  ██║██║  ██║██╔══██╗╚══██╔══╝    ██║  ██║██║   ██║██╔══██╗
+    ██╔██╗ ██║███████║███████║   ██║       ███████║██║   ██║██████╔╝
+    ██║╚██╗██║██╔══██║██╔══██║   ██║       ██╔══██║██║   ██║██╔══██╗
+    ██║ ╚████║██║  ██║██║  ██║   ██║       ██║  ██║╚██████╔╝██████╔╝
+    ╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝       ╚═╝  ╚═╝ ╚═════╝ ╚═════╝ 
+    
+                    N H A T   H U B
+           Attack on Titan: Revolution
+                    Premium v1.0
+]]
+
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "Nhat Hub | AoT:R",
+    LoadingTitle = "Nhat Hub",
+    LoadingSubtitle = "Auto Farm Premium",
+})
+
+-- ==================== MAIN AUTO FARM TAB ====================
+local FarmTab = Window:CreateTab("Auto Farm", 4483362458)
+
+FarmTab:CreateSection("🔥 Main Auto Farm")
+
+local AutoFarmToggle = FarmTab:CreateToggle({
+    Name = "Auto Farm (Nape Attack)",
+    CurrentValue = false,
+    Callback = function(Value)
+        getgenv().AutoFarm = Value
+        print("Auto Farm:", Value)
+        -- Simple loop for farming
+        while getgenv().AutoFarm and game.Players.LocalPlayer.Character do
+            local char = game.Players.LocalPlayer.Character
+            local humanoid = char:FindFirstChild("Humanoid")
+            if humanoid then
+                humanoid:MoveTo(Vector3.new(0, 0, 0)) -- Thay bằng vị trí Titan nếu có
+            end
+            wait(0.5)
+        end
+    end,
+})
+
+FarmTab:CreateSlider({
+    Name = "Farm Speed / Multiplier",
+    Range = {1, 5},
+    Increment = 0.5,
+    CurrentValue = 2,
+    Callback = function(Value)
+        print("Farm Speed:", Value)
+    end,
+})
+
+FarmTab:CreateToggle({
+    Name = "Auto Mastery Farm",
+    CurrentValue = false,
+})
+
+FarmTab:CreateToggle({
+    Name = "Auto Raid Farm",
+    CurrentValue = false,
+})
+
+-- ==================== NAPE & COMBAT ====================
+FarmTab:CreateSection("Nape Extend")
+
+FarmTab:CreateToggle({
+    Name = "Nape Extend",
+    CurrentValue = false,
+    Callback = function(Value)
+        print("Nape Extend:", Value)
+    end,
+})
+
+FarmTab:CreateSlider({
+    Name = "Extend Multiplier",
+    Range = {1, 3},
+    Increment = 0.1,
+    CurrentValue = 1.6,
+})
+
+FarmTab:CreateToggle({Name = "Show Nape Hitbox", CurrentValue = false})
+
+-- ==================== UTILITY ====================
+local UtilityTab = Window:CreateTab("Utility", 4483362458)
+
+UtilityTab:CreateToggle({
+    Name = "NoClip",
+    CurrentValue = false,
+    Callback = function(Value)
+        local player = game.Players.LocalPlayer
+        spawn(function()
+            while Value and player.Character do
+                for _, part in pairs(player.Character:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        part.CanCollide = false
+                    end
+                end
+                wait(0.1)
+            end
+        end)
+    end,
+})
+
+UtilityTab:CreateSlider({
+    Name = "WalkSpeed",
+    Range = {16, 300},
+    Increment = 10,
+    CurrentValue = 100,
+    Callback = function(Value)
+        local char = game.Players.LocalPlayer.Character
+        if char and char:FindFirstChild("Humanoid") then
+            char.Humanoid.WalkSpeed = Value
+        end
+    end,
+})
+
+UtilityTab:CreateToggle({Name = "Infinite Jump", CurrentValue = false})
+
+-- Quick Actions
+local QuickTab = Window:CreateTab("Quick Actions", 4483362458)
+
+QuickTab:CreateButton({Name = "Return to Lobby", Callback = function() print("Return to Lobby") end})
+QuickTab:CreateButton({Name = "Force Retry", Callback = function() print("Force Retry") end})
+
+Rayfield:Notify({
+    Title = "Nhat Hub",
+    Content = "Auto Farm đã sẵn sàng! Bật Auto Farm và thử farm xem.",
+    Duration = 8,
+})
+
+print("✅ Nhat Hub Loaded - Auto Farm Focus")
